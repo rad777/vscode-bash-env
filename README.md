@@ -1,20 +1,22 @@
-# Konfiguracji VS Code do pisania skryptów w Bash przy wsparciu AI (ewentualnie)
+# Konfiguracja VS Code do pisania skryptów w Bash przy wsparciu AI
 
 ## 1. Plan i wymagane elementy
 
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
 1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
-   * `git` – nie wymagane ale bardzo użyteczne do pracy (wersjonowanie)
-   * `shfmt` – wymagany do działania wtyczki formatującej **`mvdan.shfmt`**. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
-   * `nodejs` – wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE).
-   * `shellcheck` – wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizującej kod **`koalaman.shellcheck`**.
+   * `git` – niewymagane ale bardzo użyteczne do pracy (wersjonowanie)
+   * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
+   * `nodejs` – być może nie jest wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE), VS Code ma własny wbudowany serwer.
+   * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizujące kod.
 
-3. **Podstawowe ustawienia plikowe**:
+   Po instalacji każdego pakietu w Windows restartujemy terminal (okienko Powershell) i ewentualnie VS Code, jeśli mamy uruchomiony.
+
+2. **Podstawowe ustawienia plikowe**:
    * Ustawienie końców linii w formacie Unix (LF).
    * Zabezpieczenie plików konfiguracyjnych i systemowych w Git (`.gitignore`).
 
-4. **Rozszerzenia VS Code (w kolejności instalacji)**:
+3. **Rozszerzenia VS Code (w kolejności instalacji)**:
    * Formater: `mkhl.shfmt` (autor: mkhl) oraz pomocniczo `EditorConfig.EditorConfig` (autor: EditorConfig).
    * Wykrywanie błędów na żywo: `timonwong.shellcheck` (autor: Timon Wong).
    * Inteligentne podpowiedzi i nawigacja: `mads-hartmann.bash-ide-vscode` (autor: Mads Hartmann).
@@ -22,8 +24,8 @@ Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów
 
 ## 2. Instalacja GIT
 
-### 2.1 Instalacja 
-Aby wersjonować kod, potrzbny jest zainstalowane narzędzie np.: git.
+### 2.1 Instalacja
+Aby wersjonować kod, potrzebne jest zainstalowane narzędzie np.: git.
 
 #### A. System Linux / Raspberry Pi / WSL
 Otwórz terminal w systemie Linux i wykonaj po kolei polecenia:
@@ -38,13 +40,22 @@ which git
 ```
 
 #### B. System Windows (gdy VS Code działa lokalnie na Windowsie)
-Otwórz terminal PowerShell i wykonaj polecenie (instaluje GitBash):
+Otwórz terminal PowerShell i wykonaj polecenie (zainstaluje sie również GitBash):
 * **winget**: `winget install --id Git.Git -e`
+
+Restart terminala
 
 Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
 ```powershell
 where.exe git
 git --version
+```
+### 2.2 Wymagana konfiguracja GIT-a
+
+Po instalacji GIT-a do jego prawidłowego działania wymagane jest podanie użytkownika i adresu email.
+```code
+git config --global user.name (Podajemy swoje imię/nazwisko)
+git config --global user.email (Podajemy swój email)
 ```
 
 ## 3. Instalacja wtyczki Shfmt i opcjonalnie wtyczki EditorConfig
@@ -65,20 +76,23 @@ which shfmt
 *Oczekiwany wynik:* `/usr/bin/shfmt`
 
 #### B. System Windows (gdy VS Code działa lokalnie na Windowsie)
-Otwórz terminal PowerShell jako Administrator i wykonaj jedno z poniższych poleceń:
-* **winget**: `winget install --id mvdan.shfmt`
+Otwórz terminal PowerShell i wykonaj jedno z poniższych poleceń:
+* **winget**: `winget install --id mvdan.shfmt -e`
 * **Chocolatey**: `choco install shfmt`
 * **Scoop**: `scoop install shfmt`
+
+Restart terminala
 
 Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
 ```powershell
 where.exe shfmt
+shfmt --version
 ```
 
 ### 3.2 Instalacja wtyczki shfmt i wtyczki EditorConfig
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 1. **`mkhl.shfmt`** (autor: mkhl) – rozszerzenie integrujące systemowy silnik `shfmt` z VS Code (wymagane).
-2. **`EditorConfig.EditorConfig`** (autor: EditorConfig) – odpowiada za odczytywanie uniwersalnych zasad formatowania z pliku `.editorconfig` niezależnie od uzywanego IDE (opcjonalne).
+2. **`EditorConfig.EditorConfig`** (autor: EditorConfig) – odpowiada za odczytywanie uniwersalnych zasad formatowania z pliku `.editorconfig` niezależnie od używanego IDE (opcjonalne).
 
 ### 3.3 Konfiguracja wtyczki shfmt i EditorConfig
 🔗 **Dokumentacja wtyczki shfmt:** [GitHub - mkhl/vscode-shfmt](https://github.com/mkhl/vscode-shfmt)
@@ -86,10 +100,10 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 
 #### A. Wskazanie domyślnego formatera
 Najprostszym sposobem konfiguracji jest wymuszenie jej podczas pierwszego użycia:
-1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
-2. Jeśli w VS code pojawi się błąd: "shfmt error: shfmt: command not found", trzeba ustawić w VS code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: (Get-Command shfmt).Source, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejam tę ścieżkę do pola Executable Path dla roszerzenia shfmt.
+1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** - Linux (lub `Shift + Alt + F` - Windows).
+2. Jeśli w VS code pojawi się błąd: "shfmt error: shfmt: command not found", trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: ```(Get-Command shfmt).Source```, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
 3. Jeśli jest więcej narzędzi do formatowania zainstalowanych VS Code wyświetli komunikat z prośbą o wybór jednego z nich. Z listy wybierz **`mkhl.shfmt`**.
-   *(Zostanie to zapisane w pliku konfiguracyjnym projektu - pełny widok pliku na końcu punktu 4).*
+   *(Zostanie to zapisane w pliku konfiguracyjnym użytkownika - punktu 5.5).*
 
 #### B. Utworzenie pliku `.editorconfig` (opcjonalnie)
 W głównym katalogu projektu utwórz plik `.editorconfig`:
@@ -98,8 +112,9 @@ root = true
 
 [*]
 end_of_line = lf
-insert_final_newline = true
+insert_final_newline--id = true
 trim_trailing_whitespace = true
+charset = utf-8
 
 [*.sh]
 indent_style = space
@@ -109,11 +124,13 @@ indent_size = 4
 ### 3.4 Sprawdzenie działania wtyczek i korzyści z ich użycia
 1. Wpisz nierówno sformatowaną linię kodu i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
 2. **Wynik:** Kod zostanie natychmiast wyrównany z zachowaniem końców linii `LF` oraz wcięć na 4 spacje.
-3. **Korzyści:** Przenośność reguł między edytorami w zespole, automatyczna spójność kodu i czysta historia w Git (brak błędów LF/CRLF).
+3. **Korzyści:** Przenośność reguł między edytorami w zespole, automatyczna spójność kodu, ale uwaga na GIT-a pod Windows trzeba osobno zadbać o ustawienie .gitattributes z regułą *sh text eol=lf, bo inaczej GIT na Windows domyślnie pozamienia nam LF (ustawione w editorconfig/files.eol) na końcu każdej linii na CRLF i nasz skrypt nie zadziała.
 
 ## 4. Instalacja wtyczki ShellCheck
 
 ### 4.1 Instalacja pakietu shellcheck
+Pakiet nie jest potrzebny do działania wtyczki, która ma własny program shellcheck, ale jeśli AI nas wspomagać w pisaniu skryptu i korzystać z shellcheck to instalujemy.
+
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
 sudo apt update
@@ -123,8 +140,15 @@ which shellcheck
 *Oczekiwany wynik:* `/usr/bin/shellcheck`
 
 #### B. System Windows
-* **winget**: `winget install koalaman.shellcheck`
+* **winget**: `winget install --id koalaman.shellcheck -e`
 * **Chocolatey**: `choco install shellcheck`
+
+Restart terminala
+Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
+```powershell
+where.exe shellcheck
+shellchek --version
+```
 
 ### 4.2 Instalacja wtyczki shellcheck
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
@@ -134,7 +158,7 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 🔗 **Strona domowa i opisy błędów:** [shellcheck.net](https://www.shellcheck.net/)
 🔗 **Dokumentacja wtyczki:** [GitHub - vscode-shellcheck](https://github.com/vscode-shellcheck/vscode-shellcheck)
 
-Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w locie (szczegóły w pliku `settings.json` na końcu punktu 4).
+Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w locie (szczegóły w pliku `settings.json` punkt 5.5).
 
 ### 4.4 Sprawdzenie działania wtyczki i korzyści
 1. Wklej kod z celowym błędem: `PLIK="nazwa.txt"; rm $PLIK`
@@ -144,7 +168,7 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 ## 5. Instalacja wtyczki Bash IDE
 
 ### 5.1 Instalacja pakietu nodejs
-Możliwe, że do działania Bash IDE w VS code nie jest potrzebna instalacja nodejs, wystarczy tylko instalacja Bash IDE
+Możliwe, że do działania Bash IDE w VS Code nie jest potrzebna instalacja nodejs, wystarczy tylko instalacja Bash IDE
 
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
@@ -156,6 +180,8 @@ node -v
 * **winget**: `winget install OpenJS.NodeJS`
 * **Chocolatey**: `choco install nodejs`
 
+Restat terminala
+
 ### 5.2 Instalacja wtyczki Bash IDE
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 * **`mads-hartmann.bash-ide-vscode`** (autor: Mads Hartmann)
@@ -163,9 +189,9 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 ### 5.3 Konfiguracja wtyczki Bash IDE
 🔗 **Dokumentacja serwera językowego:** [GitHub - bash-language-server](https://github.com/bash-lsp/bash-language-server)
 
-Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w tle), konfigurujemy odpowiednie zmienne w `settings.json` dla projektu (szczegóły poniżej). Bash IDE też może wywoławyać program formatowania (shfmt) i sprawdzania składni (shellcheck), żeby tego nie robił (bo robią to już zainstalowane wcześniej rozszerzenia shfmt i shellcheck w VS code), to warto na końcu pliku setting.json (globalnego nie w projekcie) dopisać:
+Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w tle), konfigurujemy odpowiednie zmienne w `settings.json` dla projektu (szczegóły poniżej). Bash IDE też może wywoływać program formatowania (shfmt) i sprawdzania składni (shellcheck), żeby tego nie robił (bo robią to już zainstalowane wcześniej rozszerzenia shfmt i shellcheck w VS code), to warto na końcu pliku settings.json (w projekcie, wywołanie: `Ctrl + Shift + P` -> `Preferences: Open Workspace Settings (JSON)`) dopisać:
 
-```bash
+```json
 "bashIde.shellcheckPath": "",
 "bashIde.shfmt.path": ""
 ```
@@ -188,11 +214,14 @@ Ustawienia Globalne pozostają bez zmian. Zmieniamy ustawienia w pliku settings.
     "shellcheck.enable": true,
     "shellcheck.run": "onType",
 
-    "bashIDE.backgroundAnalysisMaxFiles": 500,
-    "bashIDE.enableSourceErrorDiagnostics": true,
-    "bashIDE.explanationSymbolMandatory": false,
+    "bashIde.backgroundAnalysisMaxFiles": 500,
+    "bashIde.enableSourceErrorDiagnostics": true,
+    "bashIde.explanationSymbolMandatory": false,
 
-    "files.eol": "\n"
+    "files.eol": "\n",
+
+    "bashIde.shellcheckPath": "",
+    "bashIde.shfmt.path": ""
 }
 ```
 
@@ -219,7 +248,6 @@ Wciśnij **`Ctrl + Shift + P`** -> wpisz `SFTP: Config`. Wygenerowany plik skonf
     "protocol": "sftp",
     "port": 22,
     "username": "USERNAME",
-    "password": "PASSWORD",
     "remotePath": "/home/USERNAME/scripts",
     "uploadOnSave": false,
     "useTempFile": true,
@@ -230,6 +258,12 @@ Wciśnij **`Ctrl + Shift + P`** -> wpisz `SFTP: Config`. Wygenerowany plik skonf
     ]
 }
 ```
+Podczas upload zostaniemy zapytani o hasło albo możemy dodać ścieżkę do pliku z kluczem:
+```json
+"privateKeyPath"
+```
+Należy zweryfikować działanie negacji ```"!**/*.sh"``` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
+
 *Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP ma trudności z automatycznym przydzielaniem `chmod +x` w locie (szczególnie przy włączonej opcji `useTempFile`). Zaleca się ręczne nadanie uprawnień do katalogu docelowego na serwerze, wyłączenie flagi `useTempFile` lub uruchamianie skryptów bezpośrednio przez interpreter: `bash skrypt.sh`.*
 
 #### B. Zabezpieczenie w Git
