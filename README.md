@@ -5,9 +5,9 @@
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
 1. **Pakiety systemowe CLI** (instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
-   * `shfmt` – wymagany do działania wtyczki formatującej **`mvdan.shfmt`**. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI
+   * `shfmt` – wymagany do działania wtyczki formatującej **`mvdan.shfmt`**. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
    * `nodejs` – wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE).
-   * `shellcheck` – wymagany do działania wtyczki analizującej kod **`koalaman.shellcheck`**.
+   * `shellcheck` – wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizującej kod **`koalaman.shellcheck`**.
 
 2. **Podstawowe ustawienia plikowe**:
    * Ustawienie końców linii w formacie Unix (LF).
