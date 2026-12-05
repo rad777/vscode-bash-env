@@ -144,6 +144,8 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 ## 5. Instalacja wtyczki Bash IDE
 
 ### 5.1 Instalacja pakietu nodejs
+Możliwe, że do działania Bash IDE w VS code nie jest potrzebna instalacja nodejs, wystarczy tylko instalacja Bash IDE
+
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
 sudo apt update
