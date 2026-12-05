@@ -1,13 +1,13 @@
-# Konfiguracji VS Code do pisania skryptów w Bash
+# Konfiguracji VS Code do pisania skryptów w Bash przy wsparciu AI (ewentualnie)
 
 ## 1. Plan i wymagane elementy
 
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
-1. **Pakiety systemowe CLI** (instalowane w systemie Linux/Raspberry Pi lub Windows):
-   * `shfmt` – wymagany do działania wtyczki formatującej **`mkhl.shfmt`**.
+1. **Pakiety systemowe CLI** (instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
+   * `shfmt` – wymagany do działania wtyczki formatującej **`mvdan.shfmt`**. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI
    * `nodejs` – wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE).
-   * `shellcheck` – wymagany do działania wtyczki analizującej kod **`timonwong.shellcheck`**.
+   * `shellcheck` – wymagany do działania wtyczki analizującej kod **`koalaman.shellcheck`**.
 
 2. **Podstawowe ustawienia plikowe**:
    * Ustawienie końców linii w formacie Unix (LF).
@@ -59,7 +59,8 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 #### A. Wskazanie domyślnego formatera
 Najprostszym sposobem konfiguracji jest wymuszenie jej podczas pierwszego użycia:
 1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
-2. VS Code wyświetli komunikat z prośbą o wybór narzędzia do formatowania. Z listy wybierz **`mkhl.shfmt`**.
+2. Jeśli w VS code pojawi się błąd: "shfmt error: shfmt: command not found", trzeba ustawić w VS code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: (Get-Command shfmt).Source, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejam tę ścieżkę do pola Executable Path dla roszerzenia shfmt.
+3. Jeśli jest więcej narzędzi do formatowania zainstalowanych VS Code wyświetli komunikat z prośbą o wybór jednego z nich. Z listy wybierz **`mkhl.shfmt`**.
    *(Zostanie to zapisane w pliku konfiguracyjnym projektu - pełny widok pliku na końcu punktu 4).*
 
 #### B. Utworzenie pliku `.editorconfig` (opcjonalnie)
