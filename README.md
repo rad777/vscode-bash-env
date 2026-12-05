@@ -161,7 +161,12 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 ### 5.3 Konfiguracja wtyczki Bash IDE
 🔗 **Dokumentacja serwera językowego:** [GitHub - bash-language-server](https://github.com/bash-lsp/bash-language-server)
 
-Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w tle), konfigurujemy odpowiednie zmienne w `settings.json` dla projektu (szczegóły poniżej).
+Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w tle), konfigurujemy odpowiednie zmienne w `settings.json` dla projektu (szczegóły poniżej). Bash IDE też może wywoławyać program formatowania (shfmt) i sprawdzania składni (shellcheck), żeby tego nie robił (bo robią to już zainstalowane wcześniej rozszerzenia shfmt i shellcheck w VS code), to warto na końcu pliku setting.json (globalnego nie w projekcie) dopisać:
+
+```bash
+"bashIde.shellcheckPath": "",
+"bashIde.shfmt.path": ""
+```
 
 ### 5.4 Sprawdzenie działania wtyczki i korzyści
 1. Utwórz funkcję i zacznij ją wywoływać linijkę niżej.
