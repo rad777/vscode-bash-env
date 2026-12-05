@@ -79,7 +79,7 @@ indent_size = 4
 ```
 
 ### 2.4 Sprawdzenie działania wtyczek i korzyści z ich użycia
-1. Wpisz nierówno sformatowaną linię kodu i wciśnij **`Ctrl + Shift + I`**.
+1. Wpisz nierówno sformatowaną linię kodu i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
 2. **Wynik:** Kod zostanie natychmiast wyrównany z zachowaniem końców linii `LF` oraz wcięć na 4 spacje.
 3. **Korzyści:** Przenośność reguł między edytorami w zespole, automatyczna spójność kodu i czysta historia w Git (brak błędów LF/CRLF).
 
