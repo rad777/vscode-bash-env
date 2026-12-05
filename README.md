@@ -4,24 +4,52 @@
 
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
-1. **Pakiety systemowe CLI** (instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
+1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
+   * `git` – nie wymagane ale bardzo użyteczne do pracy (wersjonowanie)
    * `shfmt` – wymagany do działania wtyczki formatującej **`mvdan.shfmt`**. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
    * `nodejs` – wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE).
    * `shellcheck` – wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizującej kod **`koalaman.shellcheck`**.
 
-2. **Podstawowe ustawienia plikowe**:
+3. **Podstawowe ustawienia plikowe**:
    * Ustawienie końców linii w formacie Unix (LF).
    * Zabezpieczenie plików konfiguracyjnych i systemowych w Git (`.gitignore`).
 
-3. **Rozszerzenia VS Code (w kolejności instalacji)**:
+4. **Rozszerzenia VS Code (w kolejności instalacji)**:
    * Formater: `mkhl.shfmt` (autor: mkhl) oraz pomocniczo `EditorConfig.EditorConfig` (autor: EditorConfig).
    * Wykrywanie błędów na żywo: `timonwong.shellcheck` (autor: Timon Wong).
    * Inteligentne podpowiedzi i nawigacja: `mads-hartmann.bash-ide-vscode` (autor: Mads Hartmann).
    * Transfer i połączenie ze środowiskiem zdalnym: `Natizyskunk.sftp` (autor: Natizyskunk).
 
-## 2. Instalacja wtyczki Shfmt i opcjonalnie wtyczki EditorConfig
+## 2. Instalacja GIT
 
-### 2.1 Instalacja pakietu shfmt
+### 2.1 Instalacja 
+Aby wersjonować kod, potrzbny jest zainstalowane narzędzie np.: git.
+
+#### A. System Linux / Raspberry Pi / WSL
+Otwórz terminal w systemie Linux i wykonaj po kolei polecenia:
+```bash
+sudo apt update
+sudo apt install -y git
+```
+Sprawdzenie wersji i lokalizacji zainstalowanego pliku:
+```bash
+git --version
+which git
+```
+
+#### B. System Windows (gdy VS Code działa lokalnie na Windowsie)
+Otwórz terminal PowerShell i wykonaj polecenie (instaluje GitBash):
+* **winget**: `winget install --id Git.Git -e`
+
+Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
+```powershell
+where.exe git
+git --version
+```
+
+## 3. Instalacja wtyczki Shfmt i opcjonalnie wtyczki EditorConfig
+
+### 3.1 Instalacja pakietu shfmt
 Aby wtyczka w VS Code mogła formatować kod, w systemie operacyjnym musi znajdować się zainstalowany program wykonywalny `shfmt`.
 
 #### A. System Linux / Raspberry Pi / WSL
@@ -47,12 +75,12 @@ Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
 where.exe shfmt
 ```
 
-### 2.2 Instalacja wtyczki shfmt i wtyczki EditorConfig
+### 3.2 Instalacja wtyczki shfmt i wtyczki EditorConfig
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 1. **`mkhl.shfmt`** (autor: mkhl) – rozszerzenie integrujące systemowy silnik `shfmt` z VS Code (wymagane).
 2. **`EditorConfig.EditorConfig`** (autor: EditorConfig) – odpowiada za odczytywanie uniwersalnych zasad formatowania z pliku `.editorconfig` niezależnie od uzywanego IDE (opcjonalne).
 
-### 2.3 Konfiguracja wtyczki shfmt i EditorConfig
+### 3.3 Konfiguracja wtyczki shfmt i EditorConfig
 🔗 **Dokumentacja wtyczki shfmt:** [GitHub - mkhl/vscode-shfmt](https://github.com/mkhl/vscode-shfmt)
 🔗 **Strona domowa EditorConfig:** [editorconfig.org](https://editorconfig.org/)
 
@@ -78,14 +106,14 @@ indent_style = space
 indent_size = 4
 ```
 
-### 2.4 Sprawdzenie działania wtyczek i korzyści z ich użycia
+### 3.4 Sprawdzenie działania wtyczek i korzyści z ich użycia
 1. Wpisz nierówno sformatowaną linię kodu i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
 2. **Wynik:** Kod zostanie natychmiast wyrównany z zachowaniem końców linii `LF` oraz wcięć na 4 spacje.
 3. **Korzyści:** Przenośność reguł między edytorami w zespole, automatyczna spójność kodu i czysta historia w Git (brak błędów LF/CRLF).
 
-## 3. Instalacja wtyczki ShellCheck
+## 4. Instalacja wtyczki ShellCheck
 
-### 3.1 Instalacja pakietu shellcheck
+### 4.1 Instalacja pakietu shellcheck
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
 sudo apt update
@@ -98,24 +126,24 @@ which shellcheck
 * **winget**: `winget install koalaman.shellcheck`
 * **Chocolatey**: `choco install shellcheck`
 
-### 3.2 Instalacja wtyczki shellcheck
+### 4.2 Instalacja wtyczki shellcheck
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 * **`timonwong.shellcheck`** (autor: Timon Wong)
 
-### 3.3 Konfiguracja wtyczki shellcheck
+### 4.3 Konfiguracja wtyczki shellcheck
 🔗 **Strona domowa i opisy błędów:** [shellcheck.net](https://www.shellcheck.net/)
 🔗 **Dokumentacja wtyczki:** [GitHub - vscode-shellcheck](https://github.com/vscode-shellcheck/vscode-shellcheck)
 
 Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w locie (szczegóły w pliku `settings.json` na końcu punktu 4).
 
-### 3.4 Sprawdzenie działania wtyczki i korzyści
+### 4.4 Sprawdzenie działania wtyczki i korzyści
 1. Wklej kod z celowym błędem: `PLIK="nazwa.txt"; rm $PLIK`
 2. **Wynik:** `$PLIK` zostanie podkreślony. Po najechaniu myszą zobaczysz kod **SC2086**.
 3. **Korzyści:** Wyłapywanie błędów składniowych w locie, zapobieganie lukom w bezpieczeństwie i edukacja (podpowiedzi uczą dobrych praktyk w Bashu).
 
-## 4. Instalacja wtyczki Bash IDE
+## 5. Instalacja wtyczki Bash IDE
 
-### 4.1 Instalacja pakietu nodejs
+### 5.1 Instalacja pakietu nodejs
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
 sudo apt update
@@ -126,21 +154,21 @@ node -v
 * **winget**: `winget install OpenJS.NodeJS`
 * **Chocolatey**: `choco install nodejs`
 
-### 4.2 Instalacja wtyczki Bash IDE
+### 5.2 Instalacja wtyczki Bash IDE
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 * **`mads-hartmann.bash-ide-vscode`** (autor: Mads Hartmann)
 
-### 4.3 Konfiguracja wtyczki Bash IDE
+### 5.3 Konfiguracja wtyczki Bash IDE
 🔗 **Dokumentacja serwera językowego:** [GitHub - bash-language-server](https://github.com/bash-lsp/bash-language-server)
 
 Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w tle), konfigurujemy odpowiednie zmienne w `settings.json` dla projektu (szczegóły poniżej).
 
-### 4.4 Sprawdzenie działania wtyczki i korzyści
+### 5.4 Sprawdzenie działania wtyczki i korzyści
 1. Utwórz funkcję i zacznij ją wywoływać linijkę niżej.
 2. **Wynik:** Wyskoczy menu IntelliSense z podpowiedzią dokończenia nazwy.
 3. **Korzyści:** Szybsze pisanie, błyskawiczna nawigacja po kodzie (Go to Definition pod `Ctrl + Klik`) i dostęp do dokumentacji (Hover).
 
-### 4.5 Ustawienia w pliku settings.json
+### 5.5 Ustawienia w pliku settings.json
 
 Ustawienia Globalne pozostają bez zmian. Zmieniamy ustawienia w pliku settings.json projektu (otworzysz je przez `Ctrl + Shift + P` -> `Preferences: Open Workspace Settings (JSON)`). Te ustawienia lądują w pliku **`.vscode/settings.json`** wewnątrz folderu projektu. Będą współdzielone z każdym, kto pobierze kod. Gwarantują one, że inni członkowie zespołu będą mieli narzucony ten sam formater i znormalizowane końcówki linii.
 
@@ -161,16 +189,16 @@ Ustawienia Globalne pozostają bez zmian. Zmieniamy ustawienia w pliku settings.
 }
 ```
 
-## 5. Instalacja i konfiguracja wtyczki SFTP
+## 6. Instalacja i konfiguracja wtyczki SFTP
 
-### 5.1 Wymagania po stronie serwera
+### 6.1 Wymagania po stronie serwera
 Raspberry Pi (lub serwer Linux) musi mieć działającą usługę SSH.
 
-### 5.2 Instalacja wtyczki SFTP
+### 6.2 Instalacja wtyczki SFTP
 W panelu rozszerzeń VS Code (`Ctrl + Shift + X`) wyszukaj i zainstaluj:
 * **`Natizyskunk.sftp`** (autor: Natizyskunk)
 
-### 5.3 Konfiguracja środowiska (sftp.json)
+### 6.3 Konfiguracja środowiska (sftp.json)
 🔗 **Dokumentacja i Wiki wtyczki SFTP:** [GitHub - vscode-sftp](https://github.com/Natizyskunk/vscode-sftp/wiki)
 
 Wtyczka SFTP wymaga utworzenia własnego pliku konfiguracyjnego.
@@ -204,6 +232,6 @@ Aby dane dostępowe (hasło i adres IP) nie wyciekły do publicznego repozytoriu
 .vscode/sftp.json
 ```
 
-### 5.4 Sprawdzenie działania wtyczki
+### 6.4 Sprawdzenie działania wtyczki
 1. Kliknij na dowolny skrypt `.sh` prawym przyciskiem myszy w drzewie plików i wybierz **`Upload`**.
 2. **Wynik:** Plik skryptu trafi bezpiecznie na zdalny serwer do podanej lokalizacji, podczas gdy wszystkie inne pliki z folderu zostaną zignorowane.
