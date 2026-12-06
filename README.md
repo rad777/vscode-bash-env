@@ -1,5 +1,55 @@
 # Konfiguracja VS Code do pisania skryptów w Bash przy wsparciu AI
 
+## Szybki start
+
+Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitattributes`, `.editorconfig`, `.vscode/settings.json`, `.gitignore`). Sklonowanie go **nie instaluje programów ani rozszerzeń**, dlatego najpierw wykonaj krok 1.
+
+1. **Zainstaluj programy** (szczegóły w punktach 2–4). Windows, PowerShell:
+   ```powershell
+   winget install --id Git.Git -e
+   winget install --id mvdan.shfmt -e
+   winget install --id koalaman.shellcheck -e
+   ```
+   Linux / Raspberry Pi:
+   ```bash
+   sudo apt update
+   sudo apt install -y git shfmt shellcheck
+   ```
+   Po instalacji na Windows uruchom ponownie terminal i VS Code. Jeśli używasz Claude Code, zainstaluj go zgodnie z osobnym poradnikiem.
+
+2. **Skonfiguruj Git** (jednorazowo na danym komputerze):
+   ```bash
+   git config --global user.name "Imię Nazwisko"
+   git config --global user.email "twoj@email.pl"
+   ```
+
+3. **Sklonuj repozytorium i otwórz je w VS Code:**
+   ```bash
+   git clone https://github.com/rad777/vscode-bash-env.git
+   code vscode-bash-env
+   ```
+   Gdy VS Code zapyta, potwierdź zaufanie do folderu (**Yes, I trust the authors**).
+
+4. **Zainstaluj rozszerzenia VS Code** (w terminalu VS Code):
+   ```bash
+   code --install-extension mkhl.shfmt
+   code --install-extension timonwong.shellcheck
+   code --install-extension mads-hartmann.bash-ide-vscode
+   code --install-extension EditorConfig.EditorConfig
+   code --install-extension Natizyskunk.sftp
+   ```
+
+5. **Ustaw ścieżkę do shfmt (tylko jeśli formatowanie zgłasza błąd ścieżki).** Ta ścieżka jest inna na każdym komputerze, dlatego wpisz ją w ustawieniach **użytkownika** (`Ctrl + ,` → `shfmt executable path`), a nie w ustawieniach projektu. Patrz punkt 3.3A.
+
+6. **Skonfiguruj połączenie SFTP.** Plik `.vscode/sftp.json` nie jest przechowywany w repozytorium (jest w `.gitignore`), więc utwórz go przez `Ctrl + Shift + P` → `SFTP: Config` i uzupełnij według punktu 6.3.
+
+7. **Sprawdź środowisko:** otwórz dowolny plik `.sh` i sprawdź, czy:
+   * w prawym dolnym rogu okna widać końce linii **LF**,
+   * `Shift + Alt + F` formatuje kod,
+   * `echo $1` jest podkreślone ostrzeżeniem **SC2086**.
+
+8. **(Opcjonalnie) Uruchom Claude Code** w terminalu VS Code poleceniem `claude`. Jeśli w repozytorium nie ma jeszcze pliku `CLAUDE.md`, wpisz `/init`.
+
 ## 1. Plan i wymagane elementy
 
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
@@ -7,13 +57,13 @@ Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów
 1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
    * `git` – niewymagane ale bardzo użyteczne do pracy (wersjonowanie)
    * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
-   * `nodejs` – być może nie jest wymagany jako środowisko uruchomieniowe dla serwera językowego we wtyczce **`mads-hartmann.bash-ide-vscode`** (Bash IDE), VS Code ma własny wbudowany serwer.
+   * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code.
    * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizujące kod.
 
    Po instalacji każdego pakietu w Windows restartujemy terminal (okienko Powershell) i ewentualnie VS Code, jeśli mamy uruchomiony.
 
 2. **Podstawowe ustawienia plikowe**:
-   * Ustawienie końców linii w formacie Unix (LF).
+   * Ustawienie końców linii w formacie Unix (LF) w Git (`.gitattributes`) i w edytorze (`.editorconfig`, `files.eol`).
    * Zabezpieczenie plików konfiguracyjnych i systemowych w Git (`.gitignore`).
 
 3. **Rozszerzenia VS Code (w kolejności instalacji)**:
@@ -57,6 +107,36 @@ Po instalacji GIT-a do jego prawidłowego działania wymagane jest podanie użyt
 git config --global user.name (Podajemy swoje imię/nazwisko)
 git config --global user.email (Podajemy swój email)
 ```
+
+### 2.3 Końce linii LF w repozytorium (`.gitattributes`)
+
+Git na Windows domyślnie zamienia przy pobieraniu plików końce linii LF na CRLF (ustawienie `core.autocrlf=true` z instalatora). Skrypt z końcami CRLF nie zadziała na Linuksie: pojawią się błędy typu `$'\r': command not found`. Ustawienia `.editorconfig` i `files.eol` tego nie naprawią, bo działają tylko przy zapisie pliku w edytorze.
+
+Rozwiązaniem jest plik `.gitattributes` w głównym katalogu projektu:
+
+```gitattributes
+# Skrypty shell zawsze z końcami linii LF, na każdym systemie
+*.sh text eol=lf
+```
+
+Reguła jest zapisana w repozytorium, więc działa na każdym komputerze po sklonowaniu i ma pierwszeństwo przed ustawieniem `core.autocrlf`. Globalnej konfiguracji Gita nie trzeba zmieniać, więc pozostałe projekty (w innych językach) działają bez zmian.
+
+Jeśli repozytorium zostało sklonowane wcześniej, po dodaniu pliku popraw istniejące pliki:
+
+```bash
+git add --renormalize .
+git commit -m "Wymuszenie LF dla skryptow sh"
+```
+
+Jeśli pliki `.sh` na dysku nadal mają CRLF (widać to w prawym dolnym rogu VS Code), najprościej usunąć folder i sklonować repozytorium ponownie.
+
+Sprawdzenie, czy reguła działa dla danego pliku:
+
+```bash
+git check-attr eol -- skrypt.sh
+```
+
+*Oczekiwany wynik:* `skrypt.sh: eol: lf`
 
 ## 3. Instalacja wtyczki Shfmt i opcjonalnie wtyczki EditorConfig
 
@@ -112,7 +192,7 @@ root = true
 
 [*]
 end_of_line = lf
-insert_final_newline--id = true
+insert_final_newline = true
 trim_trailing_whitespace = true
 charset = utf-8
 
@@ -124,7 +204,7 @@ indent_size = 4
 ### 3.4 Sprawdzenie działania wtyczek i korzyści z ich użycia
 1. Wpisz nierówno sformatowaną linię kodu i wciśnij **`Ctrl + Shift + I`** (lub `Shift + Alt + F`).
 2. **Wynik:** Kod zostanie natychmiast wyrównany z zachowaniem końców linii `LF` oraz wcięć na 4 spacje.
-3. **Korzyści:** Przenośność reguł między edytorami w zespole, automatyczna spójność kodu, ale uwaga na GIT-a pod Windows trzeba osobno zadbać o ustawienie .gitattributes z regułą *sh text eol=lf, bo inaczej GIT na Windows domyślnie pozamienia nam LF (ustawione w editorconfig/files.eol) na końcu każdej linii na CRLF i nasz skrypt nie zadziała.
+3. **Korzyści:** Przenośność reguł między edytorami w zespole i automatyczna spójność kodu. Uwaga: `.editorconfig` i `files.eol` działają tylko przy zapisie pliku w edytorze. Git na Windows może przy pobieraniu repozytorium zamienić LF na CRLF, dlatego potrzebny jest też plik `.gitattributes` (punkt 2.3).
 
 ## 4. Instalacja wtyczki ShellCheck
 
@@ -147,7 +227,7 @@ Restart terminala
 Sprawdzenie lokalizacji zainstalowanego pliku w systemie Windows:
 ```powershell
 where.exe shellcheck
-shellchek --version
+shellcheck --version
 ```
 
 ### 4.2 Instalacja wtyczki shellcheck
@@ -167,20 +247,8 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 
 ## 5. Instalacja wtyczki Bash IDE
 
-### 5.1 Instalacja pakietu nodejs
-Możliwe, że do działania Bash IDE w VS Code nie jest potrzebna instalacja nodejs, wystarczy tylko instalacja Bash IDE
-
-#### A. System Linux / Raspberry Pi / WSL
-```bash
-sudo apt update
-sudo apt install -y nodejs
-node -v
-```
-#### B. System Windows
-* **winget**: `winget install OpenJS.NodeJS`
-* **Chocolatey**: `choco install nodejs`
-
-Restat terminala
+### 5.1 Node.js nie jest potrzebny
+Bash IDE ma wbudowany serwer językowy (Bash Language Server), który działa w środowisku uruchomieniowym samego VS Code. Nie trzeba instalować Node.js. Byłby potrzebny tylko przy osobnej instalacji serwera (`npm install -g bash-language-server`) dla innych edytorów, np. Vim lub Neovim.
 
 ### 5.2 Instalacja wtyczki Bash IDE
 Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
@@ -216,7 +284,6 @@ Ustawienia Globalne pozostają bez zmian. Zmieniamy ustawienia w pliku settings.
 
     "bashIde.backgroundAnalysisMaxFiles": 500,
     "bashIde.enableSourceErrorDiagnostics": true,
-    "bashIde.explanationSymbolMandatory": false,
 
     "files.eol": "\n",
 
