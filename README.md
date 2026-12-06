@@ -2,6 +2,21 @@
 
 ## Szybki start
 
+### Struktura repozytorium
+
+```text
+.
+├── .vscode/
+│   ├── extensions.json  # Lista rekomendowanych wtyczek (instalacja 1 kliknięciem)
+│   └── settings.json    # Ustawienia projektu (formater, linter, końce linii LF)
+├── src/
+│   └── example.sh       # Przykładowy skrypt do testów shfmt, ShellCheck i SFTP
+├── .editorconfig        # Uniwersalne zasady formatowania (LF, UTF-8, 4 spacje)
+├── .gitattributes       # Wymusza końce linii LF dla plików *.sh w Git (ważne na Windows)
+├── .gitignore           # Chroni .vscode/sftp.json przed wysłaniem na GitHuba
+├── LICENSE              # Licencja projektu
+└── README.md            # Pełna instrukcja krok po kroku
+
 Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitattributes`, `.editorconfig`, `.vscode/settings.json`, `.gitignore`). Sklonowanie go **nie instaluje programów ani rozszerzeń**, dlatego najpierw wykonaj krok 1.
 
 1. **Zainstaluj programy** (szczegóły w punktach 2–4). Windows, PowerShell:
@@ -31,6 +46,8 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
    Gdy VS Code zapyta, potwierdź zaufanie do folderu (**Yes, I trust the authors**).
 
 4. **Zainstaluj rozszerzenia VS Code** (w terminalu VS Code):
+   W prawym dolnym rogu VS Code kliknij **Install All** w oknie *„Do you want to install the recommended extensions?”* — zainstalujesz cały zestaw wtyczek jednym kliknięciem.
+   Albo zainstaluj wymagane wtyczki (Ctrl+Shit+X) lub poprzez terminal
    ```bash
    code --install-extension mkhl.shfmt
    code --install-extension timonwong.shellcheck
