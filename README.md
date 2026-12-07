@@ -353,7 +353,7 @@ Podczas upload zostaniemy zapytani o hasło albo możemy dodać ścieżkę do pl
 ```
 Należy zweryfikować działanie negacji ```"!**/*.sh"``` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
 
-*Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP ma trudności z automatycznym przydzielaniem `chmod +x` w locie (szczególnie przy włączonej opcji `useTempFile`). Zaleca się ręczne nadanie uprawnień do katalogu docelowego na serwerze, wyłączenie flagi `useTempFile` lub uruchamianie skryptów bezpośrednio przez interpreter: `bash skrypt.sh`.*
+*Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP nie obsługuje automatycznego przydzielania `chmod +x` w locie. Zaleca się uruchamianie skryptów bezpośrednio przez interpreter (`bash skrypt.sh`) lub jednorazowe nadanie uprawnień `chmod +x` na serwerze przy wyłączonej opcji `useTempFile` (`false`), aby kolejne zapisy nadpisywały istniejący plik bez utraty uprawnień.*
 
 #### B. Zabezpieczenie w Git
 Aby dane nie wyciekł do publicznego repozytorium GitHub, koniecznie zignoruj plik SFTP. W głównym folderze projektu utwórz/edytuj plik **`.gitignore`** i dodaj:
