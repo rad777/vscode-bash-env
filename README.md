@@ -48,7 +48,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 
 4. **Zainstaluj rozszerzenia VS Code**
    W prawym dolnym rogu VS Code kliknij **Install All** w oknie *„Do you want to install the recommended extensions?”* — zainstalujesz cały zestaw wtyczek jednym kliknięciem.
-   Albo zainstaluj je ręcznie (Ctrl+Shift+X) lub poprzez terminal
+   Albo zainstaluj je ręcznie (Ctrl+Shift+X) lub poprzez terminal:
    ```bash
    code --install-extension mkhl.shfmt
    code --install-extension timonwong.shellcheck
@@ -122,8 +122,8 @@ git --version
 
 Po instalacji GIT-a pamiętaj o konfiguracji użytkownika i adresu e-mail. GIT i tak się o to upomni, więc lepiej od razu ustawić.
 ```bash
-   git config --global user.name "Imię Nazwisko"
-   git config --global user.email "twoj@e-mail.pl"
+git config --global user.name "Imię Nazwisko"
+git config --global user.email "twoj@e-mail.pl"
 ```
 
 ### 2.3 Końce linii LF w repozytorium (`.gitattributes`)
@@ -264,7 +264,7 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 3. **Korzyści:** Wyłapywanie błędów składniowych w locie, zapobieganie lukom w bezpieczeństwie i edukacja (podpowiedzi uczą dobrych praktyk w Bashu).
 
 ## 5. Instalacja wtyczki Bash IDE
-Na Windows opisy poleceń po najechaniu kursorem (np. echo, grep) mogą nie działać, bo w systemie nie ma stron man. Podpowiedzi, przechodzenie do definicji i opisy własnych funkcji działają normalnie. Opis polecenia sprawdzisz w terminalu Git Bash przez help echo albo grep --help.
+Na Windows opisy poleceń po najechaniu kursorem (np. `echo`, `grep`) mogą nie działać, bo w systemie nie ma stron man. Podpowiedzi, przechodzenie do definicji i opisy własnych funkcji działają normalnie. Opis polecenia sprawdzisz w terminalu Git Bash przez `help echo` albo `grep --help`.
 
 ### 5.1 Node.js nie jest potrzebny
 Bash IDE ma wbudowany serwer językowy (Bash Language Server), który działa w środowisku uruchomieniowym samego VS Code. Nie trzeba instalować Node.js. Byłby potrzebny tylko przy osobnej instalacji serwera (`npm install -g bash-language-server`) dla innych edytorów, np. Vim lub Neovim.
@@ -291,7 +291,7 @@ if ($userPath -notlike "*$gitBin*") {
     [Environment]::SetEnvironmentVariable("Path", "$userPath;$gitBin", "User")
 }
 ```
-Potem zamknij i uruchom ponownie terminal oraz VS Code. Sprawdzenie: `Get-Command bash`. Nie dodawaj folderu `C:\Program Files\Git\usr\bin`, bo jego polecenia (find, sort) przesłoniłyby windowsowe.
+Potem zamknij i uruchom ponownie terminal oraz VS Code. Sprawdzenie: `Get-Command bash`. Nie dodawaj folderu `C:\Program Files\Git\usr\bin`, bo jego polecenia (`find`, `sort`) przesłoniłyby windowsowe.
 
 ### 5.5 Sprawdzenie działania wtyczki i korzyści
 1. Utwórz funkcję i zacznij ją wywoływać linijkę niżej.
@@ -358,7 +358,7 @@ Podczas wysyłania (upload) zostaniemy zapytani o hasło albo możemy dodać śc
 ```json
 "privateKeyPath":"/sciezka/do/klucza"
 ```
-Należy zweryfikować działanie negacji `"!**/*.sh"` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
+Należy zweryfikować działanie negacji `!**/*.sh` czy pliki inne niż z rozszerzeniem `*.sh` nie są upload-owane.
 
 *Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP nie obsługuje automatycznego przydzielania `chmod +x` w locie. Zaleca się uruchamianie skryptów bezpośrednio przez interpreter (`bash skrypt.sh`) lub jednorazowe nadanie uprawnień `chmod +x` na serwerze przy wyłączonej opcji `useTempFile` (`false`), aby kolejne zapisy nadpisywały istniejący plik bez utraty uprawnień.*
 
