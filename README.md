@@ -1,4 +1,4 @@
-# Konfiguracja VS Code do pisania skryptów w Bash przy wsparciu AI
+# Konfiguracja VS Code do pisania skryptów w Bash
 
 ## 0. Szybki start
 
@@ -72,11 +72,11 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
-1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
+1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub do wykorzystania dla AI:
    * `git` – niewymagane, ale bardzo użyteczne do pracy (wersjonowanie)
-   * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku), jak i AI w trybie CLI.
+   * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku), jak i można podsunąć AI.
    * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code.
-   * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI; wtyczka ma własne narzędzie analizujące kod.
+   * `shellcheck` – **`koalaman.shellcheck`** może się przydać dla AI; wtyczka ma własne narzędzie analizujące kod.
 
    Po instalacji każdego pakietu w Windows restartujemy terminal (okienko PowerShell) i ewentualnie VS Code, jeśli mamy uruchomiony.
 
@@ -227,7 +227,7 @@ indent_size = 4
 ## 4. Instalacja wtyczki ShellCheck
 
 ### 4.1 Instalacja pakietu shellcheck
-Pakiet nie jest potrzebny do działania wtyczki, która ma własny program shellcheck, ale jeśli AI ma nas wspomagać w pisaniu skryptu i korzystać z shellcheck to instalujemy.
+Pakiet nie jest potrzebny do działania wtyczki, która ma własny program shellcheck, ale dla AI może się przydać.
 
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
