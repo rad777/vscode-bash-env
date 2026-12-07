@@ -16,6 +16,7 @@
 ├── .gitignore           # Chroni .vscode/sftp.json przed wysłaniem na GitHuba
 ├── LICENSE              # Licencja projektu
 └── README.md            # Pełna instrukcja krok po kroku
+```
 
 Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitattributes`, `.editorconfig`, `.vscode/settings.json`, `.gitignore`). Sklonowanie go **nie instaluje programów ani rozszerzeń**, dlatego najpierw wykonaj krok 1.
 
@@ -35,7 +36,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 2. **Skonfiguruj Git** (jednorazowo na danym komputerze):
    ```bash
    git config --global user.name "Imię Nazwisko"
-   git config --global user.email "twoj@email.pl"
+   git config --global user.e-mail "twoj@e-mail.pl"
    ```
 
 3. **Sklonuj repozytorium i otwórz je w VS Code:**
@@ -45,9 +46,9 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
    ```
    Gdy VS Code zapyta, potwierdź zaufanie do folderu (**Yes, I trust the authors**).
 
-4. **Zainstaluj rozszerzenia VS Code** (w terminalu VS Code):
+4. **Zainstaluj rozszerzenia VS Code**
    W prawym dolnym rogu VS Code kliknij **Install All** w oknie *„Do you want to install the recommended extensions?”* — zainstalujesz cały zestaw wtyczek jednym kliknięciem.
-   Albo zainstaluj wymagane wtyczki (Ctrl+Shit+X) lub poprzez terminal
+   Albo zainstaluj wymagane wtyczki (Ctrl+Shift+X) lub poprzez terminal
    ```bash
    code --install-extension mkhl.shfmt
    code --install-extension timonwong.shellcheck
@@ -60,7 +61,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 
 6. **Skonfiguruj połączenie SFTP.** Plik `.vscode/sftp.json` nie jest przechowywany w repozytorium (jest w `.gitignore`), więc utwórz go przez `Ctrl + Shift + P` → `SFTP: Config` i uzupełnij według punktu 6.3.
 
-7. **Sprawdź środowisko:** otwórz dowolny plik `.sh` i sprawdź, czy:
+7. **Sprawdź środowisko:** otwórz plik `src/example.sh` i sprawdź, czy:
    * w prawym dolnym rogu okna widać końce linii **LF**,
    * `Shift + Alt + F` formatuje kod,
    * `echo $1` jest podkreślone ostrzeżeniem **SC2086**.
@@ -72,7 +73,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów uruchamianych na Raspberry Pi/Linux) potrzebne są:
 
 1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
-   * `git` – niewymagane ale bardzo użyteczne do pracy (wersjonowanie)
+   * `git` – niewymagane, ale bardzo użyteczne do pracy (wersjonowanie)
    * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
    * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code.
    * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizujące kod.
@@ -119,10 +120,14 @@ git --version
 ```
 ### 2.2 Wymagana konfiguracja GIT-a
 
-Po instalacji GIT-a do jego prawidłowego działania wymagane jest podanie użytkownika i adresu email.
+Po instalacji GIT-a do jego prawidłowego działania wymagane jest podanie użytkownika i adresu e-mail.
+Podajemy swoje imię/nazwisko
 ```code
-git config --global user.name (Podajemy swoje imię/nazwisko)
-git config --global user.email (Podajemy swój email)
+git config --global user.name
+```
+Podajemy swój e-mail
+```code
+git config --global user.e-mail
 ```
 
 ### 2.3 Końce linii LF w repozytorium (`.gitattributes`)
@@ -198,9 +203,9 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 #### A. Wskazanie domyślnego formatera
 Najprostszym sposobem konfiguracji jest wymuszenie jej podczas pierwszego użycia:
 1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** - Linux (lub `Shift + Alt + F` - Windows).
-2. Jeśli w VS code pojawi się błąd: "shfmt error: shfmt: command not found", trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: ```(Get-Command shfmt).Source```, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
+2. Jeśli w VS code pojawi się błąd: `shfmt error: shfmt: command not found`, trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: ```(Get-Command shfmt).Source```, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
 3. Jeśli jest więcej narzędzi do formatowania zainstalowanych VS Code wyświetli komunikat z prośbą o wybór jednego z nich. Z listy wybierz **`mkhl.shfmt`**.
-   *(Zostanie to zapisane w pliku konfiguracyjnym użytkownika - punktu 5.5).*
+   *(Wybór zapisze się w ustawieniach użytkownika, w tym repo formater jest już ustawiony w `.vscode/settings.json` patrz punkt 5.5)*
 
 #### B. Utworzenie pliku `.editorconfig` (opcjonalnie)
 W głównym katalogu projektu utwórz plik `.editorconfig`:
@@ -226,7 +231,7 @@ indent_size = 4
 ## 4. Instalacja wtyczki ShellCheck
 
 ### 4.1 Instalacja pakietu shellcheck
-Pakiet nie jest potrzebny do działania wtyczki, która ma własny program shellcheck, ale jeśli AI nas wspomagać w pisaniu skryptu i korzystać z shellcheck to instalujemy.
+Pakiet nie jest potrzebny do działania wtyczki, która ma własny program shellcheck, ale jeśli AI ma nas wspomagać w pisaniu skryptu i korzystać z shellcheck to instalujemy.
 
 #### A. System Linux / Raspberry Pi / WSL
 ```bash
@@ -344,14 +349,14 @@ Wciśnij **`Ctrl + Shift + P`** -> wpisz `SFTP: Config`. Wygenerowany plik skonf
 ```
 Podczas upload zostaniemy zapytani o hasło albo możemy dodać ścieżkę do pliku z kluczem:
 ```json
-"privateKeyPath"
+"privateKeyPath":"/sciezka/do/klucza"
 ```
 Należy zweryfikować działanie negacji ```"!**/*.sh"``` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
 
 *Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP ma trudności z automatycznym przydzielaniem `chmod +x` w locie (szczególnie przy włączonej opcji `useTempFile`). Zaleca się ręczne nadanie uprawnień do katalogu docelowego na serwerze, wyłączenie flagi `useTempFile` lub uruchamianie skryptów bezpośrednio przez interpreter: `bash skrypt.sh`.*
 
 #### B. Zabezpieczenie w Git
-Aby dane dostępowe (hasło i adres IP) nie wyciekły do publicznego repozytorium GitHub, koniecznie zignoruj plik SFTP. W głównym folderze projektu utwórz/edytuj plik **`.gitignore`** i dodaj:
+Aby dane nie wyciekł do publicznego repozytorium GitHub, koniecznie zignoruj plik SFTP. W głównym folderze projektu utwórz/edytuj plik **`.gitignore`** i dodaj:
 
 ```gitignore
 .vscode/sftp.json
