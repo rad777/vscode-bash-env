@@ -87,13 +87,13 @@ Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów
 3. **Rozszerzenia VS Code (w kolejności instalacji)**:
    * Formater: `mkhl.shfmt` (autor: mkhl) oraz pomocniczo `EditorConfig.EditorConfig` (autor: EditorConfig).
    * Wykrywanie błędów na żywo: `timonwong.shellcheck` (autor: Timon Wong).
-   * Inteligentne podpowiedzi i nawigacja: `mads-hartmann.bash-ide-vscode` (autor: Mads Hartmann).
+   * Inteligentne podpowiedzi i nawigacja: `mads-hartmann.bash-ide-vscode` (autor: Mads Hartmann). Działa pod Linux i częściowo pod Windows.
    * Transfer i połączenie ze środowiskiem zdalnym: `Natizyskunk.sftp` (autor: Natizyskunk).
 
 ## 2. Instalacja GIT
 
 ### 2.1 Instalacja
-Aby wersjonować kod, potrzebne jest zainstalowane narzędzie np.: git.
+Aby wersjonować kod, potrzebne jest zainstalowane narzędzie np.: git. Do samego pisania skryptów w bashu nie potrzbujemy GITa
 
 #### A. System Linux / Raspberry Pi / WSL
 Otwórz terminal w systemie Linux i wykonaj po kolei polecenia:
