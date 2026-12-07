@@ -1,6 +1,6 @@
 # Konfiguracja VS Code do pisania skryptów w Bash przy wsparciu AI
 
-## Szybki start
+## 0. Szybki start
 
 ### Struktura repozytorium
 
@@ -36,7 +36,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 2. **Skonfiguruj Git** (jednorazowo na danym komputerze):
    ```bash
    git config --global user.name "Imię Nazwisko"
-   git config --global user.e-mail "twoj@e-mail.pl"
+   git config --global user.email "twoj@e-mail.pl"
    ```
 
 3. **Sklonuj repozytorium i otwórz je w VS Code:**
@@ -48,7 +48,7 @@ Repozytorium jest gotowym szablonem roboczym z plikami konfiguracyjnymi (`.gitat
 
 4. **Zainstaluj rozszerzenia VS Code**
    W prawym dolnym rogu VS Code kliknij **Install All** w oknie *„Do you want to install the recommended extensions?”* — zainstalujesz cały zestaw wtyczek jednym kliknięciem.
-   Albo zainstaluj wymagane wtyczki (Ctrl+Shift+X) lub poprzez terminal
+   Albo zainstaluj je ręcznie (Ctrl+Shift+X) lub poprzez terminal
    ```bash
    code --install-extension mkhl.shfmt
    code --install-extension timonwong.shellcheck
@@ -74,11 +74,11 @@ Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów
 
 1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub dla AI:
    * `git` – niewymagane, ale bardzo użyteczne do pracy (wersjonowanie)
-   * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku) jak i AI w trybie CLI.
+   * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku), jak i AI w trybie CLI.
    * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code.
-   * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI wtyczka ma własne narzędzie analizujące kod.
+   * `shellcheck` – **`koalaman.shellcheck`** wymagany do działania AI w trybie CLI; wtyczka ma własne narzędzie analizujące kod.
 
-   Po instalacji każdego pakietu w Windows restartujemy terminal (okienko Powershell) i ewentualnie VS Code, jeśli mamy uruchomiony.
+   Po instalacji każdego pakietu w Windows restartujemy terminal (okienko PowerShell) i ewentualnie VS Code, jeśli mamy uruchomiony.
 
 2. **Podstawowe ustawienia plikowe**:
    * Ustawienie końców linii w formacie Unix (LF) w Git (`.gitattributes`) i w edytorze (`.editorconfig`, `files.eol`).
@@ -108,7 +108,7 @@ which git
 ```
 
 #### B. System Windows (gdy VS Code działa lokalnie na Windowsie)
-Otwórz terminal PowerShell i wykonaj polecenie (zainstaluje sie również GitBash):
+Otwórz terminal PowerShell i wykonaj polecenie (zainstaluje się również Git Bash):
 * **winget**: `winget install --id Git.Git -e`
 
 Restart terminala
@@ -120,14 +120,10 @@ git --version
 ```
 ### 2.2 Wymagana konfiguracja GIT-a
 
-Po instalacji GIT-a do jego prawidłowego działania wymagane jest podanie użytkownika i adresu e-mail.
-Podajemy swoje imię/nazwisko
-```code
-git config --global user.name
-```
-Podajemy swój e-mail
-```code
-git config --global user.e-mail
+Po instalacji GIT-a pamiętaj o konfiguracji użytkownika i adresu e-mail. GIT i tak się o to upomni, więc lepiej od razu ustawić.
+```bash
+   git config --global user.name "Imię Nazwisko"
+   git config --global user.email "twoj@e-mail.pl"
 ```
 
 ### 2.3 Końce linii LF w repozytorium (`.gitattributes`)
@@ -203,7 +199,7 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj wtyczki:
 #### A. Wskazanie domyślnego formatera
 Najprostszym sposobem konfiguracji jest wymuszenie jej podczas pierwszego użycia:
 1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** - Linux (lub `Shift + Alt + F` - Windows).
-2. Jeśli w VS code pojawi się błąd: `shfmt error: shfmt: command not found`, trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: ```(Get-Command shfmt).Source```, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
+2. Jeśli w VS code pojawi się błąd: `shfmt error: shfmt: command not found`, trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: `(Get-Command shfmt).Source`, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
 3. Jeśli jest więcej narzędzi do formatowania zainstalowanych VS Code wyświetli komunikat z prośbą o wybór jednego z nich. Z listy wybierz **`mkhl.shfmt`**.
    *(Wybór zapisze się w ustawieniach użytkownika, w tym repo formater jest już ustawiony w `.vscode/settings.json` patrz punkt 5.6)*
 
@@ -268,7 +264,7 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 3. **Korzyści:** Wyłapywanie błędów składniowych w locie, zapobieganie lukom w bezpieczeństwie i edukacja (podpowiedzi uczą dobrych praktyk w Bashu).
 
 ## 5. Instalacja wtyczki Bash IDE
-Na Windows opisy poleceń po najechaniu kursorem (np. echo, grep) mogą nie działać, bo w systemie nie ma stron man. Podpowiedzi, przechodzenie do definicji i opisy własnych funkcji działają normalnie. Opis polecenia sprawdzisz w terminalu Git Bash przez help echo albo grep --help
+Na Windows opisy poleceń po najechaniu kursorem (np. echo, grep) mogą nie działać, bo w systemie nie ma stron man. Podpowiedzi, przechodzenie do definicji i opisy własnych funkcji działają normalnie. Opis polecenia sprawdzisz w terminalu Git Bash przez help echo albo grep --help.
 
 ### 5.1 Node.js nie jest potrzebny
 Bash IDE ma wbudowany serwer językowy (Bash Language Server), który działa w środowisku uruchomieniowym samego VS Code. Nie trzeba instalować Node.js. Byłby potrzebny tylko przy osobnej instalacji serwera (`npm install -g bash-language-server`) dla innych edytorów, np. Vim lub Neovim.
@@ -288,14 +284,14 @@ Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w 
 ```
 ### 5.4 Dotyczy tylko Windows
 Bash IDE oraz inne narzędzia mogą wymagać bash w PATH. Instalator Gita domyślnie dodaje do PATH tylko git. Aby dodać folder Git Bash w PowerShell:
-```code
+```powershell
 $gitBin = "C:\Program Files\Git\bin"
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($userPath -notlike "*$gitBin*") {
     [Environment]::SetEnvironmentVariable("Path", "$userPath;$gitBin", "User")
 }
 ```
-Potem zamknij i uruchom ponownie terminal oraz VS Code. Sprawdzenie: Get-Command bash. Nie dodawaj folderu C:\Program Files\Git\usr\bin, bo jego polecenia (find, sort) przesłoniłyby windowsowe.
+Potem zamknij i uruchom ponownie terminal oraz VS Code. Sprawdzenie: `Get-Command bash`. Nie dodawaj folderu `C:\Program Files\Git\usr\bin`, bo jego polecenia (find, sort) przesłoniłyby windowsowe.
 
 ### 5.5 Sprawdzenie działania wtyczki i korzyści
 1. Utwórz funkcję i zacznij ją wywoływać linijkę niżej.
@@ -350,7 +346,7 @@ Wciśnij **`Ctrl + Shift + P`** -> wpisz `SFTP: Config`. Wygenerowany plik skonf
     "username": "USERNAME",
     "remotePath": "/home/USERNAME/scripts",
     "uploadOnSave": false,
-    "useTempFile": true,
+    "useTempFile": false,
     "openSsh": false,
     "ignore": [
         "**/*",
@@ -358,16 +354,16 @@ Wciśnij **`Ctrl + Shift + P`** -> wpisz `SFTP: Config`. Wygenerowany plik skonf
     ]
 }
 ```
-Podczas upload zostaniemy zapytani o hasło albo możemy dodać ścieżkę do pliku z kluczem:
+Podczas wysyłania (upload) zostaniemy zapytani o hasło albo możemy dodać ścieżkę do pliku z kluczem:
 ```json
 "privateKeyPath":"/sciezka/do/klucza"
 ```
-Należy zweryfikować działanie negacji ```"!**/*.sh"``` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
+Należy zweryfikować działanie negacji `"!**/*.sh"` czy pliki inne niż z rozszerzeniem *.sh nie są upload-owane.
 
 *Uwaga do uprawnień wykonywania skryptów: Wtyczka SFTP nie obsługuje automatycznego przydzielania `chmod +x` w locie. Zaleca się uruchamianie skryptów bezpośrednio przez interpreter (`bash skrypt.sh`) lub jednorazowe nadanie uprawnień `chmod +x` na serwerze przy wyłączonej opcji `useTempFile` (`false`), aby kolejne zapisy nadpisywały istniejący plik bez utraty uprawnień.*
 
 #### B. Zabezpieczenie w Git
-Aby dane nie wyciekł do publicznego repozytorium GitHub, koniecznie zignoruj plik SFTP. W głównym folderze projektu utwórz/edytuj plik **`.gitignore`** i dodaj:
+Aby dane nie wyciekły do publicznego repozytorium GitHub, koniecznie zignoruj plik SFTP. W głównym folderze projektu utwórz/edytuj plik **`.gitignore`** i dodaj:
 
 ```gitignore
 .vscode/sftp.json
