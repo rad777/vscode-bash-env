@@ -205,7 +205,7 @@ Najprostszym sposobem konfiguracji jest wymuszenie jej podczas pierwszego użyci
 1. Otwórz plik `.sh` i wciśnij **`Ctrl + Shift + I`** - Linux (lub `Shift + Alt + F` - Windows).
 2. Jeśli w VS code pojawi się błąd: `shfmt error: shfmt: command not found`, trzeba ustawić w VS Code ścieżkę do wcześniej zainstalowanego pakietu systemowego shfmt. W Powershell odnajdujemy tę ścieżkę poleceniem: ```(Get-Command shfmt).Source```, kopiujemy, klikamy "Configure" na komunikacie błędu (lub Ctrl+, i odnajdujemy ustawienia konfiguracyjne shfmt) i wklejamy tę ścieżkę do pola Executable Path dla rozszerzenia shfmt.
 3. Jeśli jest więcej narzędzi do formatowania zainstalowanych VS Code wyświetli komunikat z prośbą o wybór jednego z nich. Z listy wybierz **`mkhl.shfmt`**.
-   *(Wybór zapisze się w ustawieniach użytkownika, w tym repo formater jest już ustawiony w `.vscode/settings.json` patrz punkt 5.5)*
+   *(Wybór zapisze się w ustawieniach użytkownika, w tym repo formater jest już ustawiony w `.vscode/settings.json` patrz punkt 5.6)*
 
 #### B. Utworzenie pliku `.editorconfig` (opcjonalnie)
 W głównym katalogu projektu utwórz plik `.editorconfig`:
@@ -260,7 +260,7 @@ Otwórz panel rozszerzeń w VS Code (`Ctrl + Shift + X`) i zainstaluj:
 🔗 **Strona domowa i opisy błędów:** [shellcheck.net](https://www.shellcheck.net/)
 🔗 **Dokumentacja wtyczki:** [GitHub - vscode-shellcheck](https://github.com/vscode-shellcheck/vscode-shellcheck)
 
-Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w locie (szczegóły w pliku `settings.json` punkt 5.5).
+Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w locie (szczegóły w pliku `settings.json` punkt 5.6).
 
 ### 4.4 Sprawdzenie działania wtyczki i korzyści
 1. Wklej kod z celowym błędem: `PLIK="nazwa.txt"; rm $PLIK`
@@ -268,6 +268,7 @@ Wtyczka zazwyczaj działa od razu. Warto jednak jawnie aktywować analizę w loc
 3. **Korzyści:** Wyłapywanie błędów składniowych w locie, zapobieganie lukom w bezpieczeństwie i edukacja (podpowiedzi uczą dobrych praktyk w Bashu).
 
 ## 5. Instalacja wtyczki Bash IDE
+Na Windows opisy poleceń po najechaniu kursorem (np. echo, grep) mogą nie działać, bo w systemie nie ma stron man. Podpowiedzi, przechodzenie do definicji i opisy własnych funkcji działają normalnie. Opis polecenia sprawdzisz w terminalu Git Bash przez help echo albo grep --help
 
 ### 5.1 Node.js nie jest potrzebny
 Bash IDE ma wbudowany serwer językowy (Bash Language Server), który działa w środowisku uruchomieniowym samego VS Code. Nie trzeba instalować Node.js. Byłby potrzebny tylko przy osobnej instalacji serwera (`npm install -g bash-language-server`) dla innych edytorów, np. Vim lub Neovim.
@@ -285,13 +286,23 @@ Aby zoptymalizować serwer językowy i podpowiedzi (np. limit analizy plików w 
 "bashIde.shellcheckPath": "",
 "bashIde.shfmt.path": ""
 ```
+### 5.4 Dotyczy tylko Windows
+Bash IDE oraz inne narzędzia mogą wymagać bash w PATH. Instalator Gita domyślnie dodaje do PATH tylko git. Aby dodać folder Git Bash w PowerShell:
+```code
+$gitBin = "C:\Program Files\Git\bin"
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*$gitBin*") {
+    [Environment]::SetEnvironmentVariable("Path", "$userPath;$gitBin", "User")
+}
+```
+Potem zamknij i uruchom ponownie terminal oraz VS Code. Sprawdzenie: Get-Command bash. Nie dodawaj folderu C:\Program Files\Git\usr\bin, bo jego polecenia (find, sort) przesłoniłyby windowsowe.
 
-### 5.4 Sprawdzenie działania wtyczki i korzyści
+### 5.5 Sprawdzenie działania wtyczki i korzyści
 1. Utwórz funkcję i zacznij ją wywoływać linijkę niżej.
 2. **Wynik:** Wyskoczy menu IntelliSense z podpowiedzią dokończenia nazwy.
 3. **Korzyści:** Szybsze pisanie, błyskawiczna nawigacja po kodzie (Go to Definition pod `Ctrl + Klik`) i dostęp do dokumentacji (Hover).
 
-### 5.5 Ustawienia w pliku settings.json
+### 5.6 Ustawienia w pliku settings.json
 
 Ustawienia Globalne pozostają bez zmian. Zmieniamy ustawienia w pliku settings.json projektu (otworzysz je przez `Ctrl + Shift + P` -> `Preferences: Open Workspace Settings (JSON)`). Te ustawienia lądują w pliku **`.vscode/settings.json`** wewnątrz folderu projektu. Będą współdzielone z każdym, kto pobierze kod. Gwarantują one, że inni członkowie zespołu będą mieli narzucony ten sam formater i znormalizowane końcówki linii.
 
