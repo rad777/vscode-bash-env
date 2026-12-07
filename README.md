@@ -75,7 +75,7 @@ Do stworzenia kompletnego środowiska programistycznego w VS Code (dla skryptów
 1. **Pakiety systemowe** (programy instalowane w systemie Linux/Raspberry Pi lub Windows), potrzebne do działania niektórych wtyczek w VS Code i/lub do wykorzystania dla AI:
    * `git` – niewymagane, ale bardzo użyteczne do pracy (wersjonowanie)
    * `shfmt` – **`mvdan.shfmt`** wymagany do działania wtyczki formatującej. Korzysta z niego zarówno rozszerzenie w VS Code (instalowane w kolejnym kroku), jak i można podsunąć AI.
-   * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code.
+   * `nodejs` – **nie jest wymagany**. Wtyczka **`mads-hartmann.bash-ide-vscode`** (Bash IDE) ma wbudowany serwer językowy, który działa w środowisku uruchomieniowym samego VS Code (pod Linux, pod Windows częściowo).
    * `shellcheck` – **`koalaman.shellcheck`** może się przydać dla AI; wtyczka ma własne narzędzie analizujące kod.
 
    Po instalacji każdego pakietu w Windows restartujemy terminal (okienko PowerShell) i ewentualnie VS Code, jeśli mamy uruchomiony.
